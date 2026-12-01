@@ -1,0 +1,17 @@
+(lang dune 3.24)
+
+(name aoc2026)
+
+(generate_opam_files true)
+
+(source
+ (github username/reponame))
+
+(authors "Ryan Palo <ryan@thepalos.com>")
+
+(package
+ (name aoc2026)
+ (synopsis "My solutions to Advent of Code 2026")
+ (depends ocaml))
+
+; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

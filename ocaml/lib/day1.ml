@@ -35,5 +35,5 @@ let print_counter c = IdCounter.iter (fun k v -> Format.printf "%S: %d\n" k v) c
 
 let main () =
   let counter = read_count "../data/day1.txt" in
-  Format.printf "Day 1:\n=====\nPart 1: %d\nPart 2: %d\n" (part1 counter)
+  Printf.printf "Day 1:\n=====\nPart 1: %d\nPart 2: %d\n" (part1 counter)
     (part2 counter)

@@ -4,20 +4,20 @@ let trim_qmarks word =
   |> String.drop_last_while (fun c -> c == '?')
 
 let rec compare word prefix =
-  match (Queue.take_opt word, Queue.take_opt prefix) with
-  | None, _ | _, None -> true
-  | Some a, Some b -> (
+  match (word, Queue.take_opt prefix) with
+  | [], _ | _, None -> true
+  | a :: rest, Some b -> (
       match (a, b) with
       | '?', _ ->
-          compare word
+          compare rest
             (Queue.add b prefix;
              prefix)
       | c, '?' ->
-          compare word
+          compare rest
             (Queue.add c prefix;
              prefix)
       | a, b when a = b ->
-          compare word
+          compare rest
             (Queue.add b prefix;
              prefix)
       | _ -> false)
@@ -26,16 +26,14 @@ let try_incremental word =
   let trimmed = trim_qmarks word in
   if String.length trimmed = 0 then 1
   else
-    let chars = trimmed |> String.to_seq |> Queue.of_seq in
+    let chars = trimmed |> String.to_seq |> List.of_seq in
     let rec loop prefix_size =
-      if prefix_size > Queue.length chars then 0
+      if prefix_size > List.length chars then 0
       else
         let prefix =
-          chars |> Queue.to_seq |> Seq.take prefix_size |> Queue.of_seq
+          chars |> List.to_seq |> Seq.take prefix_size |> Queue.of_seq
         in
-        let local_chars = Queue.copy chars in
-        if compare local_chars prefix then prefix_size
-        else loop (prefix_size + 1)
+        if compare chars prefix then prefix_size else loop (prefix_size + 1)
     in
     loop 1
 
